@@ -1,0 +1,47 @@
+diff --git a/dist/index.js b/dist/index.js
+index cd7e11185aadf705cc34f7b558ba826013decace..3217810b850d8803d3aa9d773493f29ad6b52037 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -163,7 +163,7 @@ function MongoDBAdapter(client, options = {}) {
+         },
+         async updateUser(data) {
+             const { _id, ...user } = to(data);
+-            const result = await (await db).U.findOneAndUpdate({ _id }, { $set: user }, { returnDocument: "after" });
++            const result = await (await db).U.findOneAndUpdate({ _id }, { $set: user }, { returnDocument: "after", includeResultMetadata: true });
+             return from(result.value);
+         },
+         async deleteUser(id) {
+@@ -181,7 +181,7 @@ function MongoDBAdapter(client, options = {}) {
+             return account;
+         },
+         async unlinkAccount(provider_providerAccountId) {
+-            const { value: account } = await (await db).A.findOneAndDelete(provider_providerAccountId);
++            const { value: account } = await (await db).A.findOneAndDelete(provider_providerAccountId, { includeResultMetadata: true });
+             return from(account);
+         },
+         async getSessionAndUser(sessionToken) {
+@@ -203,13 +203,13 @@ function MongoDBAdapter(client, options = {}) {
+         },
+         async updateSession(data) {
+             const { _id, ...session } = to(data);
+-            const result = await (await db).S.findOneAndUpdate({ sessionToken: session.sessionToken }, { $set: session }, { returnDocument: "after" });
++            const result = await (await db).S.findOneAndUpdate({ sessionToken: session.sessionToken }, { $set: session }, { returnDocument: "after", includeResultMetadata: true });
+             return from(result.value);
+         },
+         async deleteSession(sessionToken) {
+             const { value: session } = await (await db).S.findOneAndDelete({
+                 sessionToken,
+-            });
++            }, { includeResultMetadata: true });
+             return from(session);
+         },
+         async createVerificationToken(data) {
+@@ -217,7 +217,7 @@ function MongoDBAdapter(client, options = {}) {
+             return data;
+         },
+         async useVerificationToken(identifier_token) {
+-            const { value: verificationToken } = await (await db).V.findOneAndDelete(identifier_token);
++            const { value: verificationToken } = await (await db).V.findOneAndDelete(identifier_token, { includeResultMetadata: true });
+             if (!verificationToken)
+                 return null;
+             // @ts-expect-error
