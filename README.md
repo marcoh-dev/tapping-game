@@ -2,7 +2,7 @@
 
 ### Local Development
 
-Requirements: Node 24 (`nvm use`) and Docker.
+Requirements: Node 26 (`fnm use`) and Docker.
 
 1. Install the dependencies with `pnpm install`.
 2. Copy `.env.example` to `.env.local` and fill in the GitHub OAuth app credentials and a `NEXTAUTH_SECRET`.
